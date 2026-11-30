@@ -8,6 +8,9 @@ using Vendas.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
+// Timeout
+var timeout = TimeSpan.FromSeconds(config.GetValue("Servicos:TimeoutSegundos", 60));
+
 // Banco de dados (próprio do Vendas)
 builder.Services.AddDbContext<VendasDbContext>(options =>
     options.UseNpgsql(config.GetConnectionString("VendasDb")));
@@ -20,7 +23,7 @@ builder.Services.AddScoped<IVendaService, VendaService>();
 builder.Services.AddHttpClient<IVoosClient, VoosClient>(client =>
 {
     client.BaseAddress = new Uri(config["Servicos:VoosUrl"]!);
-    client.Timeout = TimeSpan.FromSeconds(10);
+    client.Timeout = timeout;
 });
 
 if (config.GetValue<bool>("Simulacao:Passageiros"))
@@ -32,7 +35,7 @@ else
     builder.Services.AddHttpClient<IPassageirosClient, PassageirosClient>(client =>
     {
         client.BaseAddress = new Uri(config["Servicos:PassageirosUrl"]!);
-        client.Timeout = TimeSpan.FromSeconds(10);
+        client.Timeout = timeout;
     });
 }
 
@@ -45,7 +48,7 @@ else
     builder.Services.AddHttpClient<IPagamentosClient, PagamentosClient>(client =>
     {
         client.BaseAddress = new Uri(config["Servicos:PagamentosUrl"]!);
-        client.Timeout = TimeSpan.FromSeconds(10);
+        client.Timeout = timeout;
     });
 }
 
