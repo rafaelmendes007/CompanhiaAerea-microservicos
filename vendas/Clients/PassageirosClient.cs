@@ -15,7 +15,7 @@ namespace Vendas.Api.Clients
         {
             try
             {
-                var resposta = await _http.GetAsync($"/passageiro/{id}");
+                var resposta = await _http.GetAsync($"/passageiros/{id}");
 
                 if (resposta.StatusCode == System.Net.HttpStatusCode.NotFound)
                     return null;
@@ -25,7 +25,7 @@ namespace Vendas.Api.Clients
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
             {
-                throw new ServicoIndisponivelException("Passgeiros", ex);
+                throw new ServicoIndisponivelException("Passageiros", ex);
             }
         }
     }
