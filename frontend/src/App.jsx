@@ -191,7 +191,12 @@ function App() {
         return;
       }
   
-      setMensagem(`Check-in realizado! Seu assento é ${dados.assento}.`);
+      setMensagem(
+        `Check-in realizado! Número do check-in: ${dados.id}. Assento: ${dados.assento}.`
+      );
+      setCheckinId(String(dados.id));
+      setResultadoConsulta(null);
+      setErroConsulta("");
     } catch {
       setMensagem("Não foi possível conectar ao serviço de check-in.");
     }
