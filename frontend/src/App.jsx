@@ -37,7 +37,7 @@ function App() {
   
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8084/vendas?passageiroId=${consultaPassageiroId}`
+        `${VENDAS_URL}/vendas?passageiroId=${consultaPassageiroId}`
       );
       const dados = await resposta.json();
   
@@ -62,7 +62,7 @@ function App() {
     setMensagemCompra("Processando compra...");
   
     try {
-      const resposta = await fetch("http://127.0.0.1:8084/vendas", {
+      const resposta = await fetch(`${VENDAS_URL}/vendas`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -99,7 +99,7 @@ function App() {
   
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8083/voos?${filtros}`
+        `${VOOS_URL}/voos?${filtros}`
       );
   
       const dados = await resposta.json();
@@ -121,7 +121,7 @@ function App() {
     setMensagemPassageiro("Cadastrando passageiro...");
   
     try {
-      const resposta = await fetch("http://127.0.0.1:8081/passageiros", {
+      const resposta = await fetch(`${PASSAGEIROS_URL}/passageiros`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
