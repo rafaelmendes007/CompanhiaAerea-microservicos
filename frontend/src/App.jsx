@@ -92,10 +92,9 @@ function App() {
     setMensagemVoos("Buscando voos...");
     setVoos([]);
   
-    const filtros = new URLSearchParams({
-      origem: origem.toUpperCase(),
-      destino: destino.toUpperCase(),
-    });
+    const filtros = new URLSearchParams();
+    if (origem.trim()) filtros.append("origem", origem.trim().toUpperCase());
+    if (destino.trim()) filtros.append("destino", destino.trim().toUpperCase());
   
     try {
       const resposta = await fetch(
@@ -274,7 +273,7 @@ function App() {
 {pagina === "voos" && (
   <section>
     <h2>Buscar voos</h2>
-    <p>Informe os códigos de origem e destino. Exemplo: FOR e GRU.</p>
+    <p>Informe origem e destino (ex.: FOR e GRU), ou deixe em branco para ver todos os voos.</p>
 
     <form onSubmit={buscarVoos}>
       <div>
@@ -284,7 +283,6 @@ function App() {
           type="text"
           value={origem}
           onChange={(evento) => setOrigem(evento.target.value)}
-          required
         />
       </div>
 
@@ -295,7 +293,6 @@ function App() {
           type="text"
           value={destino}
           onChange={(evento) => setDestino(evento.target.value)}
-          required
         />
       </div>
 
